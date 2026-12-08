@@ -138,6 +138,71 @@
       <p class="note">تنبيه: الموقع لا يقرأ توفر المقاعد مباشرة ولا ينفذ الحجز أو الدفع. تأكد من التوفر على موقع السينما الرسمي.</p>
     </section>
 
+<section class="card">
+  <h3>💺 لوحة متابعة المقاعد</h3>
+  <p class="note">حدّث حالة كل مقعد بعد مراجعة خريطة Cinescape الرسمية.</p>
+
+  <div id="seat-list">
+    <div class="detail" style="margin-bottom:10px">
+      <strong>C13 — المقعد المفضل ⭐</strong>
+      <select class="seat-status" style="display:block;width:100%;margin-top:12px;padding:10px;border-radius:8px">
+        <option value="لم يتم التحقق">لم يتم التحقق</option>
+        <option value="متاح">متاح</option>
+        <option value="غير متاح">غير متاح</option>
+      </select>
+    </div>
+
+    <div class="detail" style="margin-bottom:10px">
+      <strong>C12 — بديل بجواره</strong>
+      <select class="seat-status" style="display:block;width:100%;margin-top:12px;padding:10px;border-radius:8px">
+        <option value="لم يتم التحقق">لم يتم التحقق</option>
+        <option value="متاح">متاح</option>
+        <option value="غير متاح">غير متاح</option>
+      </select>
+    </div>
+
+    <div class="detail" style="margin-bottom:10px">
+      <strong>C14 — بديل بجواره</strong>
+      <select class="seat-status" style="display:block;width:100%;margin-top:12px;padding:10px;border-radius:8px">
+        <option value="لم يتم التحقق">لم يتم التحقق</option>
+        <option value="متاح">متاح</option>
+        <option value="غير متاح">غير متاح</option>
+      </select>
+    </div>
+
+    <div class="detail" style="margin-bottom:10px">
+      <strong>B13 — الصف السابق</strong>
+      <select class="seat-status" style="display:block;width:100%;margin-top:12px;padding:10px;border-radius:8px">
+        <option value="لم يتم التحقق">لم يتم التحقق</option>
+        <option value="متاح">متاح</option>
+        <option value="غير متاح">غير متاح</option>
+      </select>
+    </div>
+
+    <div class="detail" style="margin-bottom:10px">
+      <strong>D13 — الصف التالي</strong>
+      <select class="seat-status" style="display:block;width:100%;margin-top:12px;padding:10px;border-radius:8px">
+        <option value="لم يتم التحقق">لم يتم التحقق</option>
+        <option value="متاح">متاح</option>
+        <option value="غير متاح">غير متاح</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="note">الحالات هنا يدوية وليست قراءة مباشرة لتوفر المقاعد.</p>
+</section>
+
+<script>
+document.querySelectorAll(".seat-status").forEach(select => {
+  select.addEventListener("change", () => {
+    const color = select.value === "متاح" ? "#b7f5c8" :
+      select.value === "غير متاح" ? "#ffb8b8" : "#ffd782";
+    select.style.background = color;
+    select.style.color = "#151515";
+  });
+});
+</script>
+
     <footer>Made for your Avengers: Doomsday booking 🍿</footer>
   </main>
 
