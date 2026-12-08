@@ -193,15 +193,33 @@
 </section>
 
 <script>
-document.querySelectorAll(".seat-status").forEach(select => {
-  select.addEventListener("change", () => {
-    const color = select.value === "متاح" ? "#b7f5c8" :
+
+<script>
+const seatSelects = document.querySelectorAll(".seat-status");
+
+seatSelects.forEach((select, index) => {
+  const key = "avengers-seat-" + index;
+  const saved = localStorage.getItem(key);
+
+  if (saved && [...select.options].some(option => option.value === saved)) {
+    select.value = saved;
+  }
+
+  function updateSeat() {
+    localStorage.setItem(key, select.value);
+
+    select.style.background =
+      select.value === "متاح" ? "#b7f5c8" :
       select.value === "غير متاح" ? "#ffb8b8" : "#ffd782";
-    select.style.background = color;
+
     select.style.color = "#151515";
-  });
+  }
+
+  updateSeat();
+  select.addEventListener("change", updateSeat);
 });
 </script>
+
 
     <footer>Made for your Avengers: Doomsday booking 🍿</footer>
   </main>
